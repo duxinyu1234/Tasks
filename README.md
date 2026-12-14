@@ -2,7 +2,15 @@
 作者：杜新宇
 中南民族大学 26级 网络空间安全专业
 
-## ✨ 本次作业：个人职业规划网页项目
+## 📌 第四阶段作业：Geek招新复刻网页
+使用 HTML + CSS 实现招新静态复刻页面，页面支持移动端自适应
+- recruit-page/index.html 网页主文件
+- recruit-page/style.css 页面样式文件
+- recruit-page/README.md 项目说明、编后感
+- 网页成品访问链接：https://duxinyu1234.github.io/Tasks/recruit-page/
+
+
+## ✨ 第三阶段作业：个人职业规划网页项目
 使用 HTML + CSS + JavaScript 实现，网页支持深色/浅色主题切换
 - [index.html](./index.html) 网页主文件
 - [HTML学习笔记.md](./HTML学习笔记.md) HTML学习笔记
