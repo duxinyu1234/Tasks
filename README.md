@@ -4,9 +4,9 @@
 
 ## 📌 第四阶段作业：Geek招新复刻网页
 使用 HTML + CSS 实现招新静态复刻页面，页面支持移动端自适应
-- recruit-page/index.html 网页主文件
-- recruit-page/style.css 页面样式文件
-- recruit-page/README.md 项目说明、编后感
+- [recruit-page/index.html](recruit-page/index.html) 网页主文件
+- [recruit-page/style.css](recruit-page/style.css) 页面样式文件
+- [recruit-page/README.md](recruit-page/README.md) 项目说明、编后感
 - 网页成品访问链接：https://duxinyu1234.github.io/Tasks/recruit-page/
 
 
