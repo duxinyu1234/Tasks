@@ -1,97 +1,421 @@
+/* 这个 css 我是一边看视频一边写的，有些数值是瞎调的，能看就行 */
+
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
+
 body {
-  font-family: "Microsoft Yahei", sans-serif;
-  background-color: #0f172a;
-  color: #e2e8f0;
-  line-height: 1.7;
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  background: #fff;
+  color: #222;
 }
-.header {
+
+/* ---------- 导航栏 ---------- */
+/* 要固定住，所以用了 fixed，滚动的时候不会跑掉 */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  background: #f7a928;   /* 橙黄色，跟视频里差不多 */
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 16px 5%;
-  background: #0b1120;
-  border-bottom: 1px solid #1e293b;
+  justify-content: space-around;
+  z-index: 999;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #38bdf8;
-}
-.nav a {
-  color: #cbd5e1;
+
+.navitem {
+  color: #fff;
   text-decoration: none;
-  margin-left: 18px;
-  transition: 0.2s;
+  font-size: 16px;
+  padding: 6px 12px;
 }
-.nav a:hover {
-  color: #38bdf8;
+
+/* 中间那个 newthread 是深蓝色的，视频里是灰蓝色 */
+#midnav {
+  color: #6a86b8;
 }
-.banner {
+
+.navitem:hover {
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+}
+
+/* 每个区块占满一屏宽 */
+.section {
+  width: 100%;
+  position: relative;
+}
+
+/* ---------- 首屏 ---------- */
+#home {
+  height: 640px;
+  margin-top: 46px;
+  background: #fffdf5;
+}
+
+/* 背景大图，直接铺上去 */
+.home-bg {
+  width: 100%;
+  height: 100%;
+  background-image: url("images/background_Homepage.png");
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+
+/* 中间的 geek logo，盖在背景上面 */
+.logo-box {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  animation: shake 3s infinite;   /* 抖一抖，假装是视频里的故障效果 */
+}
+
+.logo-box img {
+  width: 100%;
+}
+
+/* 简单的故障抖动 */
+@keyframes shake {
+  0%, 92%, 100% { transform: translateX(-50%) translate(0,0); }
+  93% { transform: translateX(-50%) translate(3px,-2px); }
+  95% { transform: translateX(-50%) translate(-3px,2px); }
+  97% { transform: translateX(-50%) translate(2px,1px); }
+}
+
+.down-tip {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #1a1ac4;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* ---------- 介绍卡片 ---------- */
+#intro {
+  padding: 40px 0 20px 0;
+  background: #fff;
+}
+
+.intro-title {
   text-align: center;
-  padding: 60px 20px;
-  background: linear-gradient(135deg,#020617,#0f172a);
+  color: #1a1ac4;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 30px;
 }
-.banner h1 {
-  font-size: 36px;
-  color: #38bdf8;
+
+/* 一张卡片，flex 让它左右放 */
+.card {
+  width: 78%;
+  min-height: 250px;
+  margin: 0 auto 24px auto;
+  border: 2px solid #c9c9c9;
+  border-radius: 18px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  box-sizing: border-box;
+  gap: 24px;
+}
+
+/* 字的部分 */
+.card-text {
+  flex: 1;
+}
+
+.card-text h2 {
+  font-size: 26px;
   margin-bottom: 10px;
 }
-.container {
-  width: 92%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 40px 0;
+
+.quote {
+  font-size: 20px;
+  margin-bottom: 14px;
+  font-weight: bold;
 }
-.block {
-  margin-bottom: 48px;
+
+/* 视频里每句的语录颜色不一样 */
+.quote.blue { color: #5b9bd5; }
+.quote.pink { color: #f06fb6; }
+.quote.green { color: #3fc7b4; }
+.quote.red { color: #f08080; }
+
+.card-text p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+  text-align: justify;
 }
-.block h2 {
-  color: #38bdf8;
-  margin-bottom: 16px;
-}
-.card-list {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.card {
-  flex: 1;
-  min-width: 240px;
-  padding: 20px;
-  background: #111827;
-  border: 1px solid #1e293b;
+
+/* 图片的部分 */
+.card-pic {
+  width: 220px;
+  flex-shrink: 0;
+  text-align: center;
+  background: #f3f9ff;
   border-radius: 10px;
 }
-.card h3 {
-  margin-bottom: 8px;
-  color: #93c5fd;
+
+.card-pic img {
+  max-width: 100%;
+  max-height: 230px;
 }
-.btn {
-  display: inline-block;
-  margin-top:14px;
-  padding: 10px 24px;
-  background-color: #0284c7;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
+
+/* ---------- About Us ---------- */
+#about {
+  margin-top: 20px;
+  padding: 20px 0 40px 0;
+  background: #fffdf5;
+  border-top: 2px solid #999;
+  border-bottom: 2px solid #999;
+  position: relative;
 }
-.footer {
+
+/* 上面那几根斜线装饰，用边框瞎拼的 */
+#about::before {
+  content: "\\\\\\ ////";
+  position: absolute;
+  top: -6px;
+  left: 40px;
+  font-size: 24px;
+  color: #555;
+  letter-spacing: 4px;
+}
+
+.about-title {
   text-align: center;
-  padding: 24px;
-  color: #64748b;
-  border-top: 1px solid #1e293b;
+  color: #888;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 10px 0 26px 0;
 }
-@media (max-width:600px) {
-  .header {
-    flex-direction: column;
-    gap:12px;
-  }
-  .banner h1 {
-    font-size: 26px;
-  }
+
+/* 三个小卡片 */
+#about .cards3 {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.about-card {
+  width: 180px;
+  min-height: 170px;
+  border: 2px solid #c01ac0;
+  border-radius: 16px;
+  background: #fff;
+  padding: 14px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.about-card img {
+  width: 64px;
+  height: 64px;
+}
+
+.about-card h4 {
+  color: #666;
+  margin: 6px 0;
+}
+
+.about-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* 蝴蝶，放右下角 */
+.about-butterfly {
+  position: absolute;
+  right: 120px;
+  bottom: -10px;
+  width: 70px;
+}
+
+/* ---------- Contact Us ---------- */
+#contact {
+  padding: 40px 0;
+  background: #fff;
+  position: relative;
+}
+
+.contact-box {
+  width: 80%;
+  margin: 0 auto;
+  border: 3px solid #159a97;
+  border-radius: 10px;
+  padding: 30px 40px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.contact-title {
+  text-align: center;
+  color: #1d5a58;
+  font-size: 34px;
+  margin-bottom: 24px;
+}
+
+.contact-box ul {
+  list-style: none;
+  max-width: 640px;
+  margin: 0 auto 20px auto;
+}
+
+.contact-box li {
+  font-size: 18px;
+  line-height: 2;
+}
+
+.contact-ps {
+  max-width: 640px;
+  margin: 10px auto 26px auto;
+  color: #9a9a9a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 三个绿色按钮 */
+.btn-row {
+  text-align: center;
+}
+
+.cbtn {
+  background: #1f9c34;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  padding: 9px 22px;
+  margin: 0 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cbtn:hover {
+  background: #187a28;
+}
+
+/* 复制成功的小提示 */
+#copyTip {
+  color: #1f9c34;
+  font-size: 14px;
+  margin-top: 10px;
+  height: 20px;
+}
+
+/* 二维码，换成 2023 的那张 */
+.qrcode {
+  position: absolute;
+  right: 40px;
+  top: 40px;
+  width: 90px;
+  border: 1px solid #ddd;
+}
+
+.ladybug {
+  position: absolute;
+  left: 40px;
+  bottom: 10px;
+  width: 50px;
+}
+
+/* ---------- Q&A ---------- */
+#qa {
+  padding: 30px 0 50px 0;
+  background: #fff;
+}
+
+.qa-title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.qa-box {
+  width: 80%;
+  margin: 0 auto;
+  background: #8ec0f5;   /* 浅蓝色 */
+  border: 3px solid #7cb2ef;
+  border-radius: 16px;
+  padding: 30px 60px;
+  box-sizing: border-box;
+}
+
+.qa-item {
+  margin-bottom: 14px;
+}
+
+.qa-q {
+  font-size: 17px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.qa-q::before {
+  content: "+ ";
+  font-weight: bold;
+}
+
+.qa-a {
+  display: none;   /* 默认藏起来，点开才显示 */
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 点开后显示答案，js 会加这个 class */
+.qa-a.show {
+  display: block;
+}
+
+/* ---------- 页脚 ---------- */
+#footer {
+  text-align: center;
+  padding: 20px;
+  background: #f7f7f7;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 回到顶部 */
+#backtop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  font-size: 22px;
+  text-decoration: none;
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 4px 8px;
+  background: #fff;
+}
+
+/* ---------- 小屏幕我就随便缩了一下，可能有点乱 ---------- */
+@media (max-width: 800px) {
+  #navbar { flex-wrap: wrap; height: auto; padding: 8px 0; }
+  .navitem { font-size: 13px; }
+  .logo-box { width: 260px; }
+  .card { flex-direction: column; width: 90%; }
+  .card-pic { width: 160px; }
+  .qa-box { width: 92%; padding: 20px; }
+  .contact-box { width: 92%; padding: 20px; }
+  .qrcode { position: static; display: block; margin: 20px auto 0 auto; }
 }
