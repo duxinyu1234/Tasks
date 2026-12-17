@@ -64,7 +64,7 @@ HTML（HyperText Markup Language，超文本标记语言）是写网页最基础
 
 ```html
 <a href="https://github.com">点击跳转到 GitHub</a>
-<img src="images/icon.png" alt="图标说明">
+<img src="https://github.githubassets.com/favicon.ico" alt="图标说明">
 ```
 
 - `<a>` 是链接标签，`href` 属性填要跳转的地址。
