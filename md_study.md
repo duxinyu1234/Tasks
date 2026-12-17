@@ -62,11 +62,9 @@ int main() {
 ### 6. 链接与图片
 
 - 链接：`https://github.com/duxinyu1234`
-- 图片：`![截图1](https://cdn.jsdelivr.net/gh/duxinyu1234/Tasks@main/images/scr2.png)
+- 图片：`![示例图片](images/scr2.png)`
 
-
-
-7. 表格
+### 7. 表格
 
 
 | 序号 | 问题 | 解决办法 |
