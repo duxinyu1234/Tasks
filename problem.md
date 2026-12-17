@@ -8,9 +8,9 @@
 | 2    | 虽然对于使用typora不那么陌生，但是还是有很多操作功能方面不了解 | 看抖音的讲解               | 边用抖音边用GPT解决疑问                                      |
 | 3    | Markdown里图片链接/徽章在Typora预览正常，传到GitHub上不显示  | 检查图片地址是不是本地路径 | 确实是本地路径，研究了一下只能把截图上传了|            
 
-![截图1](https://cdn.jsdelivr.net/gh/duxinyu1234/Tasks@main/images/scr3.png)
+![DNS服务器设置界面](images/scr3.png)
 
-![截图1](https://cdn.jsdelivr.net/gh/duxinyu1234/Tasks@main/images/scr4.png)
+![修改DNS后的效果](images/scr4.png)
 
 
 特殊思考：把图片上传之后发现还是加载不出来，百思不得其解。最后在豆包的帮助下发现国内网络环境会拦截GitHub的图片资源，原生链接加载失败。
